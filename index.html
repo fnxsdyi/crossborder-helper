@@ -2,6 +2,15 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+
+    <!-- SEO shell visibility gate:
+         - Raw HTML (non-JS crawlers / curl): prerendered text is visible in the DOM.
+         - JS-capable browsers: this synchronous script adds `js-ready` before the
+           body parses, so the CSS below hides the shell instantly (no FOUC); React
+           then replaces #root with the real UI on mount. -->
+    <script>document.documentElement.classList.add('js-ready')</script>
+    <style>html.js-ready #root [data-seo-shell]{display:none!important}</style>
+
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/og-image.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -202,9 +211,9 @@
     })();
     </script>
     <div id="root">
-      <!-- Prerendered SEO shell kept off-screen so it is invisible to users (no flash)
-           but still present in the raw HTML for crawlers / curl. React replaces this on mount. -->
-      <div aria-hidden="true" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">
+      <!-- Prerendered SEO shell: visible in raw HTML for crawlers / curl; the head
+           gate hides it instantly in JS browsers (no FOUC). React replaces #root on mount. -->
+      <div data-seo-shell>
         <main>
           <h1>TaxFlow — W-8BEN Expiry Tracker, Invoice Scanner &amp; Tax Forms for Global Freelancers</h1>
           <p>Track every W-8BEN you file, get expiry reminders before you lose US treaty benefits, and generate compliant tax forms. Scan invoices with OCR, send professional PDF invoices, and monitor multi-currency income — all in one private dashboard built for cross-border freelancers and digital nomads.</p>
