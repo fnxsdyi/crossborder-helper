@@ -46,9 +46,6 @@ const here = dirname(fileURLToPath(import.meta.url))
 const DIST = join(here, '..', 'dist')
 const ORIGIN = 'https://tax.flowingpulse.com'
 
-const HIDDEN_STYLE =
-  'position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0'
-
 const FOOTER = `      <footer style="text-align:center;padding:1.5rem 1rem;color:#64748b;font-size:12px;font-family:system-ui,sans-serif">
         <a href="https://kaki.llc?utm_source=taxflow&utm_medium=footer" rel="noopener noreferrer" style="color:#64748b;text-decoration:none">Kaki — SaaS Platform</a>
       </footer>`
@@ -60,9 +57,16 @@ const TOOL_NAV = `        <nav aria-label="Free tools">
           <a href="/tools">All free tax tools</a>
         </nav>`
 
-/** Wrap a route's <main> content in the off-screen, aria-hidden shell. */
+/**
+ * Wrap a route's <main> content in the crawlable SEO shell.
+ *
+ * The shell is visible in the raw HTML so crawlers that do not execute JS can
+ * read real body copy. A synchronous head gate (see index.html) adds `js-ready`
+ * and hides `[data-seo-shell]` before first paint in JS-capable browsers, so
+ * there is no FOUC; React then replaces #root on mount.
+ */
 function wrapShell(inner) {
-  return `      <div aria-hidden="true" style="${HIDDEN_STYLE}">
+  return `      <div data-seo-shell>
 ${inner}
 ${FOOTER}
       </div>`
