@@ -224,8 +224,8 @@ export function Sidebar({ onSignOut, isGuest }: SidebarProps) {
               <a href="https://kaki.llc?utm_source=taxflow&utm_medium=footer" target="_blank" rel="noopener noreferrer" className="block text-[11px] hover:opacity-80 transition-opacity" style={{ color: 'var(--text-muted)' }}>
                 Kaki — SaaS Platform
               </a>
-              <a href="https://flowingpulse.com?utm_source=taxflow&utm_medium=footer" target="_blank" rel="noopener noreferrer" className="block text-[11px] hover:opacity-80 transition-opacity" style={{ color: 'var(--text-muted)' }}>
-                FlowingPulse — Studio
+              <a href="https://flowingpulse.com" target="_blank" rel="noopener noreferrer" className="block text-[11px] hover:opacity-80 transition-opacity" style={{ color: 'var(--text-muted)' }}>
+                FlowingPulse
               </a>
               <a href="https://dash.kaki.llc?utm_source=taxflow&utm_medium=footer" target="_blank" rel="noopener noreferrer" className="block text-[11px] hover:opacity-80 transition-opacity" style={{ color: 'var(--text-muted)' }}>
                 DashCore — Unified Console
