@@ -33,6 +33,12 @@
         { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
         { "key": "Cross-Origin-Opener-Policy", "value": "same-origin" }
       ]
+    },
+    {
+      "source": "/((?!$)(?!(?:api/|assets/|terms$|terms\\.html$|privacy$|privacy\\.html$|disclaimer$|disclaimer\\.html$|tools$|tools/w8ben-withholding-calculator$|tools/invoice-generator$|tools/w8ben-checklist$|login$|register$|pricing$|migrate-data$|migrate-data\\.html$|BingSiteAuth\\.xml$|fw8ben\\.pdf$|robots\\.txt$|sitemap\\.xml$|favicon\\.svg$|icons\\.svg$|og-image\\.png$)).*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
     }
   ]
 }
